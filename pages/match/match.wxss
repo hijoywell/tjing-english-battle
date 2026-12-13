@@ -1,0 +1,134 @@
+/* 单词消消乐：3D 果冻糖果方块 + 棋盘底板 */
+.match-wrap { padding-top: 16rpx; display: flex; flex-direction: column; height: 100vh; box-sizing: border-box; }
+
+/* 玻璃顶栏 */
+.m-hud {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.68));
+  border: 2rpx solid rgba(255, 255, 255, 0.92); border-radius: 44rpx; padding: 20rpx 26rpx;
+  box-shadow: 0 20rpx 56rpx rgba(15, 23, 42, 0.10), 0 4rpx 16rpx rgba(15, 23, 42, 0.05), inset 0 2rpx 0 rgba(255, 255, 255, 0.95);
+  margin-bottom: 20rpx; flex-shrink: 0;
+}
+.m-hud-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16rpx; }
+.m-score { font-size: 26rpx; font-weight: 900; color: #55657A; display: flex; align-items: baseline; gap: 12rpx; }
+.m-score-num { font-size: 44rpx; font-weight: 900; color: #0F172A; letter-spacing: -1rpx; }
+.m-combo {
+  font-size: 24rpx; font-weight: 900; padding: 10rpx 24rpx; border-radius: 999rpx;
+  background: linear-gradient(180deg, #D97706, #B45309); color: #FFFFFF;
+  box-shadow: 0 8rpx 20rpx rgba(180, 83, 9, 0.30);
+}
+.m-combo.fever { background: linear-gradient(180deg, #D9482B, #C2410C); }
+.m-hud-bot { display: flex; align-items: center; gap: 20rpx; }
+.m-prog { flex: 1; height: 20rpx; background: rgba(15, 23, 42, 0.08); border-radius: 999rpx; overflow: hidden; position: relative; }
+.m-prog-in {
+  height: 100%; border-radius: 999rpx; background: linear-gradient(90deg, #10B981, #3B82F6);
+  transition: width 0.3s cubic-bezier(.34, 1.56, .64, 1);
+}
+.m-time {
+  font-size: 26rpx; font-weight: 900; color: #B45309; background: rgba(245, 158, 11, 0.14);
+  padding: 8rpx 20rpx; border-radius: 20rpx; white-space: nowrap;
+}
+
+/* 玻璃棋盘底板 */
+.m-board {
+  flex: 1; min-height: 0; position: relative; overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.52));
+  border: 2rpx solid rgba(255, 255, 255, 0.92); border-radius: 56rpx; padding: 20rpx;
+  box-shadow: 0 20rpx 56rpx rgba(15, 23, 42, 0.10), 0 4rpx 16rpx rgba(15, 23, 42, 0.05), inset 0 2rpx 0 rgba(255, 255, 255, 0.95);
+  display: flex; flex-direction: column;
+}
+.m-board.fever {
+  border-color: #FFB800;
+  box-shadow: 0 0 0 6rpx rgba(255, 184, 0, 0.28), 0 20rpx 56rpx rgba(255, 140, 0, 0.22);
+}
+
+/* 一行两个：每格宽度翻倍，长单词不再截断；高度降低，文字横向排布 */
+.jelly-grid {
+  flex: 1; min-height: 0;
+  display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 1fr; gap: 14rpx;
+}
+/* 扁平方块：无边框，每格都有底色（颜色与配对无关，不提示答案） */
+.j-tile {
+  border-radius: 26rpx; position: relative;
+  display: flex; align-items: center; justify-content: center; gap: 14rpx;
+  text-align: left; padding: 10rpx 20rpx; min-height: 0;
+  border: none;
+}
+.j-empty { visibility: hidden; }
+
+.j-en { background: rgba(100, 116, 139, 0.11); }
+.j-en-txt { font-size: 32rpx; font-weight: 900; color: #0F172A; position: relative; z-index: 2; line-height: 1.15; white-space: nowrap; }
+.j-en-txt.long { font-size: 28rpx; }
+.j-en-txt.xlong { font-size: 25rpx; }
+
+.j-zh-0 { background: rgba(16, 185, 129, 0.15); }
+.j-zh-1 { background: rgba(245, 158, 11, 0.16); }
+.j-zh-2 { background: rgba(236, 72, 153, 0.14); }
+.j-zh-3 { background: rgba(59, 130, 246, 0.14); }
+.j-pic { width: 68rpx; height: 68rpx; border-radius: 18rpx; position: relative; z-index: 2; box-shadow: 0 4rpx 12rpx rgba(15, 23, 42, 0.14); flex-shrink: 0; }
+.j-zh-txt { font-size: 27rpx; font-weight: 800; color: #0F172A; line-height: 1.2; position: relative; z-index: 2; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.j-sel {
+  background: #D9482B !important;
+}
+.j-sel .j-en-txt, .j-sel .j-zh-txt { color: #FFFFFF; }
+.j-hint { background: rgba(245, 158, 11, 0.30); }
+.j-pop { animation: tilePop 0.34s ease-out forwards; }
+.j-drop { animation: tileDrop 0.34s cubic-bezier(.34, 1.4, .64, 1); }
+@keyframes tileDrop {
+  0% { transform: translateY(-52rpx) scale(0.94); opacity: 0.35; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.m-pop {
+  position: absolute; z-index: 20; pointer-events: none;
+  font-size: 34rpx; font-weight: 900; color: #FFB800;
+  text-shadow: 0 4rpx 0 #FFFFFF, 0 0 20rpx rgba(255, 184, 0, 0.6);
+  animation: scoreFloat 0.75s ease-out forwards;
+}
+
+.m-boosters { display: flex; gap: 16rpx; margin-top: 20rpx; flex-shrink: 0; }
+/* 道具按钮：玻璃卡 + 角落彩色光晕（与首页玩法卡同款） */
+.m-bs {
+  flex: 1; height: 100rpx; border-radius: 44rpx;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(255, 255, 255, 0.84));
+  border: 2rpx solid rgba(255, 255, 255, 1);
+  display: flex; align-items: center; justify-content: center; gap: 10rpx;
+  font-size: 25rpx; font-weight: 900; color: #0F172A;
+  box-shadow: 0 16rpx 44rpx rgba(15, 23, 42, 0.13), 0 4rpx 12rpx rgba(15, 23, 42, 0.06), inset 0 2rpx 0 rgba(255, 255, 255, 1);
+}
+/* 小程序不支持伪元素定位，用 background 多层实现光晕 */
+.m-bs.bh {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(59, 130, 246, 0.28), rgba(59, 130, 246, 0) 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(255, 255, 255, 0.84));
+}
+.m-bs.bs {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(139, 92, 246, 0.26), rgba(139, 92, 246, 0) 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(255, 255, 255, 0.84));
+}
+.m-bs.bf {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.28), rgba(14, 165, 233, 0) 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(255, 255, 255, 0.84));
+}
+.m-bs-num {
+  font-size: 21rpx; font-weight: 800; color: #C2410C;
+  background: rgba(255, 107, 74, 0.15);
+  border: 2rpx solid rgba(255, 107, 74, 0.3);
+  padding: 2rpx 14rpx; border-radius: 999rpx;
+}
+
+@keyframes tilePop {
+  0% { transform: scale(1); background: #34D399; border-color: #10B981; }
+  45% { transform: scale(1.14) rotate(-3deg); }
+  100% { transform: scale(0.2); opacity: 0; }
+}
+@keyframes scoreFloat {
+  0% { transform: translate(-50%, 0) scale(0.6); opacity: 0; }
+  25% { transform: translate(-50%, -20rpx) scale(1.15); opacity: 1; }
+  100% { transform: translate(-50%, -68rpx) scale(1); opacity: 0; }
+}
+
+/* 极光背景内容层：继承全屏高度 */
+.wrap-inner { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; z-index: 1; }

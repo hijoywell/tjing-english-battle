@@ -1,0 +1,80 @@
+.top-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+.user-box {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+.user-pet {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 24rpx;
+  background: #FFFFFF;
+  border: 2rpx solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4rpx 16rpx rgba(15, 23, 42, 0.06);
+}
+.user-name {
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+/* 玩法卡：玻璃面板 + 彩色光晕 + 扁平文字（不再用大面积饱和色块） */
+.mode-card {
+  border-radius: 56rpx;
+  padding: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.68));
+  border: 2rpx solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 20rpx 56rpx rgba(15, 23, 42, 0.10), 0 4rpx 16rpx rgba(15, 23, 42, 0.05), inset 0 2rpx 0 rgba(255, 255, 255, 0.95);
+}
+.mode-glow {
+  position: absolute;
+  right: -56rpx;
+  top: -56rpx;
+  width: 300rpx;
+  height: 300rpx;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.mode-arena .mode-glow { background: radial-gradient(circle, rgba(255, 107, 74, 0.30), rgba(255, 107, 74, 0) 70%); }
+.mode-match .mode-glow { background: radial-gradient(circle, rgba(16, 185, 129, 0.28), rgba(16, 185, 129, 0) 70%); }
+
+.mode-body {
+  flex: 1;
+  padding-right: 16rpx;
+  position: relative;
+  z-index: 1;
+}
+.mode-name {
+  font-size: 42rpx;
+  font-weight: 900;
+  color: #0F172A;
+  margin-bottom: 16rpx;
+}
+.mode-cta {
+  display: inline-block;
+  font-size: 24rpx;
+  font-weight: 900;
+  padding: 14rpx 30rpx;
+  border-radius: 999rpx;
+  border: 2rpx solid transparent;
+}
+.coral-cta { background: rgba(255, 107, 74, 0.13); color: #C2410C; border-color: rgba(255, 107, 74, 0.34); }
+.mint-cta { background: rgba(16, 185, 129, 0.13); color: #047857; border-color: rgba(16, 185, 129, 0.34); }
+.mode-img {
+  width: 184rpx;
+  height: 184rpx;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+

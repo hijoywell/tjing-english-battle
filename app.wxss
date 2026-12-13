@@ -1,0 +1,100 @@
+/* 《英语大作战》全局设计系统：扁平骨架 + 玻璃层级
+   注意：微信小程序不支持 backdrop-filter，玻璃一律用「半透明渐变 + 顶部高光 + 细边框 + 投影」模拟，
+   且渐变不透明度保持在 0.68~0.92，保证文字对比度 ≥4.5:1（WCAG AA）。 */
+
+page {
+  background-color: #F4F7FB;
+  color: #0F172A;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  box-sizing: border-box;
+}
+
+view, text, button, image {
+  box-sizing: border-box;
+}
+
+.page-wrap {
+  min-height: 100vh;
+  padding: 24rpx 32rpx 48rpx;
+  position: relative;
+}
+
+/* 极光背景：玻璃必须放在彩色背景上才成立（静态光斑，低开销） */
+.page-wrap::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 60% at 8% 0%, rgba(255, 138, 107, 0.26), rgba(255, 138, 107, 0) 62%),
+    radial-gradient(110% 55% at 100% 8%, rgba(94, 234, 212, 0.24), rgba(94, 234, 212, 0) 60%),
+    radial-gradient(120% 60% at 50% 100%, rgba(147, 197, 253, 0.26), rgba(147, 197, 253, 0) 62%),
+    #F4F7FB;
+}
+.page-wrap > .wrap-inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* 带悬空导航栏的页面：底部留出安全空间，避免内容被胶囊遮挡 */
+.page-wrap.has-dock {
+  padding-bottom: 220rpx;
+}
+
+/* 玻璃面板 */
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.68));
+  border-radius: 44rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 20rpx 56rpx rgba(15, 23, 42, 0.10), 0 4rpx 16rpx rgba(15, 23, 42, 0.05), inset 0 2rpx 0 rgba(255, 255, 255, 0.95);
+  padding: 28rpx;
+}
+
+/* 扁平触感按钮：文字用「可读版」深色，白字对比度 ≥4.5:1 */
+/* 统一按钮：悬浮玻璃面板（与首页玩法卡同款），彩色光晕做层级区分 */
+.btn-tactile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  height: 108rpx;
+  border-radius: 999rpx;
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #0F172A;
+  border: 2rpx solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 20rpx 56rpx rgba(15, 23, 42, 0.10), 0 4rpx 16rpx rgba(15, 23, 42, 0.05), inset 0 2rpx 0 rgba(255, 255, 255, 0.95);
+  transition: transform 0.08s ease, box-shadow 0.15s ease;
+}
+.btn-tactile:active {
+  transform: scale(0.985);
+  box-shadow: 0 4rpx 16rpx rgba(15, 23, 42, 0.06), inset 0 2rpx 0 rgba(255, 255, 255, 0.95);
+}
+
+/* 纯净玻璃底（无彩色渐变），层级只靠文字色区分 */
+.btn-coral, .btn-mint, .btn-sky, .btn-white {
+  background: rgba(255, 255, 255, 0.82);
+}
+.btn-coral { color: #C2410C; }
+.btn-mint { color: #047857; }
+.btn-sky { color: #1D4ED8; }
+.btn-white { color: #0F172A; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+/* 胶囊用「可读版」文字色，保证 4.5:1 */
+.pill-sun { background: rgba(245, 158, 11, 0.15); color: #B45309; }
+.pill-coral { background: rgba(255, 107, 74, 0.14); color: #C2410C; }
+.pill-mint { background: rgba(16, 185, 129, 0.14); color: #047857; }
+.pill-sky { background: rgba(59, 130, 246, 0.14); color: #1D4ED8; }

@@ -1,0 +1,40 @@
+<view class="page-wrap">
+  <view class="wrap-inner">
+  <!-- 顶部横向冲顶赛道 -->
+  <view class="card track-card">
+    <view class="track-top">
+      <text class="round-txt">第 {{round + 1}} / {{total}} 题</text>
+      <text class="timer-txt">⏱ {{timeText}}s</text>
+    </view>
+    <view class="lane-row">
+      <image class="lane-ava" src="{{myPet.img}}" mode="aspectFit" />
+      <view class="h-track"><view class="h-fill fill-me" style="width: {{mySteps * 10}}%;"></view></view>
+      <text class="lane-num">{{mySteps}}/10</text>
+    </view>
+    <view class="lane-row">
+      <image class="lane-ava" src="{{aiPet.img}}" mode="aspectFit" />
+      <view class="h-track"><view class="h-fill fill-ai" style="width: {{aiSteps * 10}}%;"></view></view>
+      <text class="lane-num">{{aiSteps}}/10</text>
+    </view>
+  </view>
+
+  <!-- 题干卡片（小学分类直接展示超大可爱插图！） -->
+  <view class="card prompt-card" bindtap="speakCur">
+    <image wx:if="{{q.pic}}" class="solo-pic" src="{{q.pic}}" mode="aspectFit" />
+    <view wx:else class="p-word">{{q.promptMain}}</view>
+    <view class="p-sub" wx:if="{{q.promptSub}}">{{q.promptSub}}</view>
+  </view>
+
+  <!-- 2x2 选项 -->
+  <view class="opts-wrap">
+    <view
+      wx:for="{{q.opts}}" wx:key="index"
+      class="s-opt {{answered && item.isCorrect ? 's-ok' : ''}} {{answered && item.picked && !item.isCorrect ? 's-err' : ''}}"
+      data-idx="{{index}}" bindtap="onPick"
+    >
+      <text class="s-key">{{keys[index]}}</text>
+      <text class="s-lbl">{{item.label}}</text>
+    </view>
+  </view>
+  </view>
+</view>

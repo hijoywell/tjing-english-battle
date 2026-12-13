@@ -1,0 +1,53 @@
+<view class="page-wrap">
+  <view class="wrap-inner">
+  <view class="card win-banner {{won ? '' : 'lose-banner'}}">
+    <view class="win-title">{{headline}}</view>
+    <view class="win-pills">
+      <view class="pill pill-sun">金币 +{{res.coinsEarned}}</view>
+      <view class="pill pill-mint">已掌握 {{mastered}} 词</view>
+    </view>
+  </view>
+
+  <view wx:if="{{res.mode === 'pk'}}" class="card h2h-card">
+    <view class="h2h-row">
+      <text class="c-p1">P1 {{res.p1Pet.name}} ({{res.p1Stats.steps}}格)</text>
+      <text class="c-mid">冲顶进度</text>
+      <text class="c-p2">({{res.p2Stats.steps}}格) P2 {{res.p2Pet.name}}</text>
+    </view>
+    <view class="h2h-row">
+      <text class="c-p1">{{res.p1Stats.right}} 题</text>
+      <text class="c-mid">答对题数</text>
+      <text class="c-p2">{{res.p2Stats.right}} 题</text>
+    </view>
+    <view class="h2h-row">
+      <text class="c-p1">{{res.p1Stats.avg}}s</text>
+      <text class="c-mid">平均手速</text>
+      <text class="c-p2">{{res.p2Stats.avg}}s</text>
+    </view>
+  </view>
+
+  <view class="card rev-card">
+    <view class="rev-head">
+      <text class="rev-t">本局重点巩固词 ({{missed.length}})</text>
+      <text wx:if="{{missed.length > 0}}" class="pill pill-mint">已入错词本</text>
+    </view>
+
+    <!-- 零失误：按输赢给不同文案，避免「时间到」却夸「太厉害」 -->
+    <view wx:if="{{missed.length === 0}}" class="zero-err {{won ? '' : 'zero-err-lose'}}">
+      {{won ? '本局零失误，全部答对！' : '本局没有答错，再快一点就能通关'}}
+    </view>
+
+    <view wx:for="{{missed}}" wx:key="en" class="rev-row">
+      <view>
+        <view class="r-en">{{item.en}} <text class="r-ph">{{item.ph}}</text></view>
+        <view class="r-zh">{{item.who}} · {{item.zh}}</view>
+      </view>
+      <view class="r-spk" data-word="{{item.en}}" bindtap="speak">发音</view>
+    </view>
+  </view>
+
+  <view class="btn-tactile btn-coral act-btn" bindtap="playAgain">再来一局</view>
+  <button class="btn-tactile btn-mint act-btn" open-type="share">分享给好友</button>
+  <view class="btn-tactile btn-white act-btn" bindtap="goHome">返回大厅</view>
+  </view>
+</view>

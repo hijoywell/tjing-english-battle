@@ -1,0 +1,149 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/setup/setup",
+    "pages/pk/pk",
+    "pages/solo/solo",
+    "pages/match/match",
+    "pages/wrongbook/wrongbook",
+    "pages/result/result"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#F6F8FC",
+    "navigationBarTitleText": "英语奇遇记",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F6F8FC"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#94A3B8",
+    "selectedColor": "#1E293B",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "大厅"
+      },
+      {
+        "pagePath": "pages/wrongbook/wrongbook",
+        "text": "错词本"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "subpackages": [
+    {
+      "name": "pics",
+      "root": "subpackages/pics/",
+      "pages": []
+    },
+    {
+      "name": "audio_primary_0",
+      "root": "subpackages/audio_primary_0/",
+      "pages": []
+    },
+    {
+      "name": "audio_primary_1",
+      "root": "subpackages/audio_primary_1/",
+      "pages": []
+    },
+    {
+      "name": "audio_primary_2",
+      "root": "subpackages/audio_primary_2/",
+      "pages": []
+    },
+    {
+      "name": "audio_junior_0",
+      "root": "subpackages/audio_junior_0/",
+      "pages": []
+    },
+    {
+      "name": "audio_junior_1",
+      "root": "subpackages/audio_junior_1/",
+      "pages": []
+    },
+    {
+      "name": "audio_junior_2",
+      "root": "subpackages/audio_junior_2/",
+      "pages": []
+    },
+    {
+      "name": "audio_senior_0",
+      "root": "subpackages/audio_senior_0/",
+      "pages": []
+    },
+    {
+      "name": "audio_senior_1",
+      "root": "subpackages/audio_senior_1/",
+      "pages": []
+    },
+    {
+      "name": "audio_senior_2",
+      "root": "subpackages/audio_senior_2/",
+      "pages": []
+    },
+    {
+      "name": "audio_senior_3",
+      "root": "subpackages/audio_senior_3/",
+      "pages": []
+    },
+    {
+      "name": "audio_senior_4",
+      "root": "subpackages/audio_senior_4/",
+      "pages": []
+    },
+    {
+      "name": "audio_cet4_0",
+      "root": "subpackages/audio_cet4_0/",
+      "pages": []
+    },
+    {
+      "name": "audio_cet4_1",
+      "root": "subpackages/audio_cet4_1/",
+      "pages": []
+    },
+    {
+      "name": "audio_cet4_2",
+      "root": "subpackages/audio_cet4_2/",
+      "pages": []
+    },
+    {
+      "name": "audio_cet4_3",
+      "root": "subpackages/audio_cet4_3/",
+      "pages": []
+    },
+    {
+      "name": "audio_cet4_4",
+      "root": "subpackages/audio_cet4_4/",
+      "pages": []
+    },
+    {
+      "name": "audio_cet6_0",
+      "root": "subpackages/audio_cet6_0/",
+      "pages": []
+    },
+    {
+      "name": "audio_cet6_1",
+      "root": "subpackages/audio_cet6_1/",
+      "pages": []
+    },
+    {
+      "name": "audio_cet6_2",
+      "root": "subpackages/audio_cet6_2/",
+      "pages": []
+    },
+    {
+      "name": "audio_cet6_3",
+      "root": "subpackages/audio_cet6_3/",
+      "pages": []
+    },
+    {
+      "name": "audio_cet6_4",
+      "root": "subpackages/audio_cet6_4/",
+      "pages": []
+    }
+  ]
+}

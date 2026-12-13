@@ -1,0 +1,31 @@
+<view class="page-wrap has-dock">
+  <view class="wrap-inner">
+  <view class="wb-head">
+    <view class="wb-h-title">📘 待攻克错词 ({{words.length}})</view>
+    <view class="pill pill-mint">本地自动记录</view>
+  </view>
+
+  <view wx:if="{{words.length > 0}}" class="wb-actions">
+    <view class="btn-tactile btn-mint act-btn" bindtap="goWrongMatch">✨ 错词消消乐</view>
+    <view class="btn-tactile btn-coral act-btn" bindtap="goWrongArena">⚔️ 错词擂台回炉</view>
+  </view>
+
+  <view wx:if="{{words.length === 0}}" class="card empty-card">
+    <view class="empty-ico">🎉</view>
+    <view class="empty-txt">错词本已全部清空，太棒了！</view>
+  </view>
+
+  <view wx:else class="card list-card">
+    <view wx:for="{{words}}" wx:key="en" class="w-row">
+      <view class="w-info">
+        <view class="w-en">{{item.en}} <text class="w-ph">{{item.ph}}</text></view>
+        <view class="w-zh">{{item.zh}}</view>
+      </view>
+      <view class="w-btns">
+        <view class="mini-btn spk" data-word="{{item.en}}" bindtap="speak">🔊</view>
+        <view class="mini-btn ok" data-word="{{item.en}}" bindtap="markMastered">✓</view>
+      </view>
+    </view>
+  </view>
+  </view>
+</view>

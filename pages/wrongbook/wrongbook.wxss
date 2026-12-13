@@ -1,0 +1,25 @@
+.wb-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24rpx; }
+.wb-h-title { font-size: 34rpx; font-weight: 900; color: #1E293B; }
+.wb-actions { display: flex; gap: 18rpx; margin-bottom: 24rpx; }
+.act-btn { flex: 1; height: 84rpx; font-size: 28rpx; }
+
+.empty-card { text-align: center; padding: 80rpx 32rpx; }
+.empty-ico { font-size: 72rpx; margin-bottom: 16rpx; }
+.empty-txt { font-size: 30rpx; font-weight: 800; color: #475569; }
+
+.list-card { padding: 12rpx 24rpx; }
+.w-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22rpx 0; border-bottom: 2rpx solid #F1F5F9;
+}
+.w-row:last-child { border-bottom: none; }
+.w-en { font-size: 32rpx; font-weight: 900; color: #1E293B; }
+.w-ph { font-size: 22rpx; font-weight: 600; color: #64748B; margin-left: 8rpx; }
+.w-zh { font-size: 26rpx; color: #475569; margin-top: 6rpx; }
+.w-btns { display: flex; gap: 12rpx; }
+.mini-btn {
+  width: 68rpx; height: 68rpx; border-radius: 20rpx;
+  display: flex; align-items: center; justify-content: center; font-size: 28rpx; font-weight: 900;
+}
+.spk { background: #EDF4FF; color: #2563EB; }
+.ok { background: #E9FBF5; color: #0B8B66; }

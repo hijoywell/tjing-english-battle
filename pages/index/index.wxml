@@ -1,0 +1,31 @@
+<view class="page-wrap has-dock">
+  <view class="wrap-inner">
+    <!-- 顶部用户信息条 -->
+    <view class="top-row">
+      <view class="user-box">
+        <image class="user-pet" src="{{pet.img}}" mode="aspectFit" />
+        <view class="user-name">元气小同学</view>
+      </view>
+    </view>
+
+    <!-- 入口 1：单词擂台 -->
+    <view class="mode-card mode-arena" bindtap="goSetup">
+      <view class="mode-glow"></view>
+      <view class="mode-body">
+        <view class="mode-name">单词擂台</view>
+        <view class="mode-cta coral-cta">立即开战 ▶</view>
+      </view>
+      <image class="mode-img" src="/assets/pets/pet_spark.png" mode="aspectFit" />
+    </view>
+
+    <!-- 入口 2：单词消消乐 -->
+    <view class="mode-card mode-match" bindtap="goMatch">
+      <view class="mode-glow"></view>
+      <view class="mode-body">
+        <view class="mode-name">单词消消乐</view>
+        <view class="mode-cta mint-cta">第 {{state.matchLevel}} 关 · {{bankShort}} ▶</view>
+      </view>
+      <image class="mode-img" src="/assets/pets/pet_luna.png" mode="aspectFit" />
+    </view>
+  </view>
+</view>

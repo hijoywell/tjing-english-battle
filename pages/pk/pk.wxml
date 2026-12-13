@@ -1,0 +1,178 @@
+<view class="pk-page {{shakeOn ? 'stage-shake' : ''}}" style="padding-top: {{navPad}}px;">
+  <view class="wrap-inner">
+  <!-- 华丽 K.O.! 终结胜利全屏遮罩 -->
+  <view class="ko-overlay" wx:if="{{koState}}">
+    <view class="ko-rays"></view>
+    <view class="ko-badge">K.O.!</view>
+    <view class="ko-bar">
+      <image class="ko-ava" src="{{koState.winPet.img}}" mode="aspectFit" />
+      <view>
+        <view class="ko-win-txt">🏆 {{koState.winnerLabel}} {{koState.winPet.name}} 率先冲线！</view>
+        <view class="ko-win-sub">{{p1.idx}}/{{total}} 格 VS {{p2.idx}}/{{total}} 格 · 金币 +80</view>
+      </view>
+    </view>
+    <view class="ko-btn" bindtap="goResultNow">查看战报与错词复盘 ▶</view>
+  </view>
+
+  <!-- 上半区：一体贯通的晴空云端 PK 动作大舞台 -->
+  <view class="arena-top">
+    <view class="arena-hud" style="padding-right: {{hudRight}}px;">
+      <view class="hud-chip chip-p1">
+        <text class="hc-name">P1 {{p1Pet.name}}</text>
+        <text class="hc-prog c1">{{p1.idx}}/{{total}}</text>
+        <text wx:if="{{p1.combo >= 2}}" class="hc-combo c1">🔥×{{p1.combo}}</text>
+      </view>
+
+      <view class="hud-center">
+        <view class="hc-meta">
+          <text class="hc-banner">{{koState ? '🏁 本局结束' : banner}}</text>
+          <text wx:if="{{!koState}}" class="hc-exit" bindtap="exitPK">退出</text>
+        </view>
+        <!-- 双赛道竞速条：先到终点者胜 -->
+        <view class="race">
+          <view class="race-lane"><view class="race-fill rf1" style="width: {{p1Pct}}%;"></view></view>
+          <view class="race-lane"><view class="race-fill rf2" style="width: {{p2Pct}}%;"></view></view>
+          <text class="race-flag">🏁</text>
+        </view>
+      </view>
+
+      <view class="hud-chip chip-p2">
+        <text wx:if="{{p2.combo >= 2}}" class="hc-combo c2">🔥×{{p2.combo}}</text>
+        <text class="hc-prog c2">{{p2.idx}}/{{total}}</text>
+        <text class="hc-name n2">{{p2Pet.name}} P2</text>
+      </view>
+    </view>
+
+    <view class="stage-floor">
+      <view class="cloud c-a"></view>
+      <view class="cloud c-b"></view>
+      <view class="platform-disc"></view>
+
+      <view class="fighter f-p1 {{p1Pose === 'attack' ? 'act-lunge-r' : ''}} {{p1Pose === 'hit' ? 'act-hit-l' : ''}} {{p1Pose === 'win' ? 'act-win' : ''}} {{p1Pose === 'ko' ? 'act-ko' : ''}}">
+        <view wx:if="{{p1.shield}}" class="shield-ring"></view>
+        <view wx:if="{{p1Float}}" class="float-dmg f1">{{p1Float}}</view>
+        <image class="f-img {{p1Pet.naturalFacing < 0 ? 'flip-x' : ''}}" src="{{p1Pet.img}}" mode="aspectFit" />
+      </view>
+
+      <view wx:if="{{beamDir}}" class="shockwave-beam {{beamDir === 'r' ? 'fly-r' : 'fly-l'}}" style="border-color: {{beamColor}}; box-shadow: 0 0 22px {{beamColor}};"></view>
+
+      <view class="fighter f-p2 {{p2Pose === 'attack' ? 'act-lunge-l' : ''}} {{p2Pose === 'hit' ? 'act-hit-r' : ''}} {{p2Pose === 'win' ? 'act-win' : ''}} {{p2Pose === 'ko' ? 'act-ko' : ''}}">
+        <view wx:if="{{p2.shield}}" class="shield-ring"></view>
+        <view wx:if="{{p2Float}}" class="float-dmg f2">{{p2Float}}</view>
+        <image class="f-img {{p2Pet.naturalFacing > 0 ? 'flip-x' : ''}}" src="{{p2Pet.img}}" mode="aspectFit" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 下半区：两张独立答题卡（各自出题、各自前进、互不等待） -->
+  <view class="cards-bottom">
+    <!-- P1 答题卡 -->
+    <view class="q-panel q-p1">
+      <view wx:if="{{p1.q.pic}}" class="pic-split">
+        <view class="pic-col">
+          <view class="pic-hero" data-word="{{p1.q.word.en}}" bindtap="speakWord">
+            <image class="pic-hero-img" src="{{p1.q.pic}}" mode="aspectFill" />
+            <view class="pic-spk">🔊</view>
+          </view>
+          <view class="sk-chip {{p1.charge >= 3 ? 'sk-ready' : ''}}" data-side="p1" bindtap="castSkill">
+            {{p1.shield ? '🛡️护盾中' : p1.boost ? '⚡下题+2格' : p1.charge >= 3 ? '⚡' + p1Pet.skillName : '能量 ' + p1.charge + '/3'}}
+          </view>
+        </view>
+        <view class="opts-2x2 {{p1.locked ? 'locked' : ''}}">
+          <view
+            wx:for="{{p1.q.opts}}" wx:key="index"
+            class="o-btn {{index === p1.elimIdx ? 'o-elim' : ''}} {{p1.flash && index === p1.flash.correct ? 'o-ok' : ''}} {{p1.flash && index === p1.flash.picked ? 'o-err' : ''}}"
+            data-side="p1" data-idx="{{index}}" bindtap="onAnswer"
+          >
+            <text class="o-k">{{keys[index]}}</text>
+            <text class="o-t">{{item.label}}</text>
+          </view>
+          <view class="bub-mask" wx:if="{{p1.bubbles > 0}}" data-side="p1" bindtap="popBubble">
+            <view class="bub-pill">🫧 点破泡泡 ({{p1.bubbles}})</view>
+          </view>
+          <view class="lock-mask" wx:if="{{p1.locked}}">答错 · 停 0.8 秒</view>
+        </view>
+      </view>
+      <block wx:else>
+        <view class="q-head">
+          <view class="q-word-wrap" data-word="{{p1.q.word.en}}" bindtap="speakWord">
+            <view class="q-main">{{p1.q.promptMain}}</view>
+            <view class="q-sub" wx:if="{{p1.q.promptSub}}">{{p1.q.promptSub}}</view>
+          </view>
+          <view class="sk-chip {{p1.charge >= 3 ? 'sk-ready' : ''}}" data-side="p1" bindtap="castSkill">
+            {{p1.shield ? '🛡️护盾中' : p1.boost ? '⚡下题+2格' : p1.charge >= 3 ? '⚡' + p1Pet.skillName : '能量 ' + p1.charge + '/3'}}
+          </view>
+        </view>
+        <view class="opts-2x2 {{p1.locked ? 'locked' : ''}}">
+          <view
+            wx:for="{{p1.q.opts}}" wx:key="index"
+            class="o-btn {{index === p1.elimIdx ? 'o-elim' : ''}} {{p1.flash && index === p1.flash.correct ? 'o-ok' : ''}} {{p1.flash && index === p1.flash.picked ? 'o-err' : ''}}"
+            data-side="p1" data-idx="{{index}}" bindtap="onAnswer"
+          >
+            <text class="o-k">{{keys[index]}}</text>
+            <text class="o-t">{{item.label}}</text>
+          </view>
+          <view class="bub-mask" wx:if="{{p1.bubbles > 0}}" data-side="p1" bindtap="popBubble">
+            <view class="bub-pill">🫧 点破泡泡 ({{p1.bubbles}})</view>
+          </view>
+          <view class="lock-mask" wx:if="{{p1.locked}}">答错 · 停 0.8 秒</view>
+        </view>
+      </block>
+    </view>
+
+    <!-- P2 答题卡 -->
+    <view class="q-panel q-p2">
+      <view wx:if="{{p2.q.pic}}" class="pic-split">
+        <view class="pic-col">
+          <view class="pic-hero" data-word="{{p2.q.word.en}}" bindtap="speakWord">
+            <image class="pic-hero-img" src="{{p2.q.pic}}" mode="aspectFill" />
+            <view class="pic-spk">🔊</view>
+          </view>
+          <view class="sk-chip {{p2.charge >= 3 ? 'sk-ready' : ''}}" data-side="p2" bindtap="castSkill">
+            {{p2.shield ? '🛡️护盾中' : p2.boost ? '⚡下题+2格' : p2.charge >= 3 ? '⚡' + p2Pet.skillName : '能量 ' + p2.charge + '/3'}}
+          </view>
+        </view>
+        <view class="opts-2x2 {{p2.locked ? 'locked' : ''}}">
+          <view
+            wx:for="{{p2.q.opts}}" wx:key="index"
+            class="o-btn {{index === p2.elimIdx ? 'o-elim' : ''}} {{p2.flash && index === p2.flash.correct ? 'o-ok' : ''}} {{p2.flash && index === p2.flash.picked ? 'o-err' : ''}}"
+            data-side="p2" data-idx="{{index}}" bindtap="onAnswer"
+          >
+            <text class="o-k">{{keys[index]}}</text>
+            <text class="o-t">{{item.label}}</text>
+          </view>
+          <view class="bub-mask" wx:if="{{p2.bubbles > 0}}" data-side="p2" bindtap="popBubble">
+            <view class="bub-pill">🫧 点破泡泡 ({{p2.bubbles}})</view>
+          </view>
+          <view class="lock-mask" wx:if="{{p2.locked}}">答错 · 停 0.8 秒</view>
+        </view>
+      </view>
+      <block wx:else>
+        <view class="q-head">
+          <view class="q-word-wrap" data-word="{{p2.q.word.en}}" bindtap="speakWord">
+            <view class="q-main">{{p2.q.promptMain}}</view>
+            <view class="q-sub" wx:if="{{p2.q.promptSub}}">{{p2.q.promptSub}}</view>
+          </view>
+          <view class="sk-chip {{p2.charge >= 3 ? 'sk-ready' : ''}}" data-side="p2" bindtap="castSkill">
+            {{p2.shield ? '🛡️护盾中' : p2.boost ? '⚡下题+2格' : p2.charge >= 3 ? '⚡' + p2Pet.skillName : '能量 ' + p2.charge + '/3'}}
+          </view>
+        </view>
+        <view class="opts-2x2 {{p2.locked ? 'locked' : ''}}">
+          <view
+            wx:for="{{p2.q.opts}}" wx:key="index"
+            class="o-btn {{index === p2.elimIdx ? 'o-elim' : ''}} {{p2.flash && index === p2.flash.correct ? 'o-ok' : ''}} {{p2.flash && index === p2.flash.picked ? 'o-err' : ''}}"
+            data-side="p2" data-idx="{{index}}" bindtap="onAnswer"
+          >
+            <text class="o-k">{{keys[index]}}</text>
+            <text class="o-t">{{item.label}}</text>
+          </view>
+          <view class="bub-mask" wx:if="{{p2.bubbles > 0}}" data-side="p2" bindtap="popBubble">
+            <view class="bub-pill">🫧 点破泡泡 ({{p2.bubbles}})</view>
+          </view>
+          <view class="lock-mask" wx:if="{{p2.locked}}">答错 · 停 0.8 秒</view>
+        </view>
+      </block>
+    </view>
+  </view>
+  </view>
+</view>

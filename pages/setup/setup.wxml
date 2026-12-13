@@ -1,0 +1,115 @@
+<view class="page-wrap">
+  <view class="wrap-inner">
+  <!-- 模式切换分段器（消消乐选词库时不显示） -->
+  <view class="seg-bar" wx:if="{{target !== 'match'}}">
+    <view class="seg-item {{mode === 'pk' ? 'seg-active-coral' : ''}}" data-mode="pk" bindtap="setMode">
+      ⚔️ 双人 PK
+    </view>
+    <view class="seg-item {{mode === 'solo' ? 'seg-active-sky' : ''}}" data-mode="solo" bindtap="setMode">
+      🤖 单人闯关
+    </view>
+  </view>
+
+  <!-- 双人选角 / 单机选角（消消乐选词库时不显示） -->
+  <block wx:if="{{target !== 'match'}}">
+  <view class="sec-hdr">
+    <text class="sec-t">选择萌宠</text>
+  </view>
+
+  <view wx:if="{{mode === 'pk'}}" class="dual-row">
+    <view class="pick-card pick-p1">
+      <view class="pick-glow"></view>
+      <view class="pick-tag tag-p1">P1 左侧</view>
+      <image class="pick-img" src="{{p1Pet.img}}" mode="aspectFit" />
+      <view class="pick-name">{{p1Pet.name}}</view>
+      <view class="pick-skill">{{p1Pet.skillName}}</view>
+      <view class="pet-dots">
+        <view
+          wx:for="{{pets}}" wx:key="id"
+          class="pet-chip {{item.id === p1Pet.id ? 'chip-p1' : ''}}"
+          data-side="p1" data-id="{{item.id}}" bindtap="pickPet"
+        >{{item.name}}</view>
+      </view>
+    </view>
+
+    <view class="pick-card pick-p2">
+      <view class="pick-glow"></view>
+      <view class="pick-tag tag-p2">P2 右侧</view>
+      <image class="pick-img" src="{{p2Pet.img}}" mode="aspectFit" />
+      <view class="pick-name">{{p2Pet.name}}</view>
+      <view class="pick-skill">{{p2Pet.skillName}}</view>
+      <view class="pet-dots">
+        <view
+          wx:for="{{pets}}" wx:key="id"
+          class="pet-chip {{item.id === p2Pet.id ? 'chip-p2' : ''}}"
+          data-side="p2" data-id="{{item.id}}" bindtap="pickPet"
+        >{{item.name}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="card solo-setup-card">
+    <view class="solo-pet-row">
+      <view
+        wx:for="{{pets}}" wx:key="id"
+        class="solo-pet-item {{item.id === p1Pet.id ? 'solo-pet-on' : ''}}"
+        data-side="p1" data-id="{{item.id}}" bindtap="pickPet"
+      >
+        <image class="solo-pet-img" src="{{item.img}}" mode="aspectFit" />
+        <view class="solo-pet-name">{{item.name}}</view>
+      </view>
+    </view>
+    <view class="diff-row">
+      <view class="diff-btn {{aiDiff === 'easy' ? 'diff-on' : ''}}" data-diff="easy" bindtap="setDiff">🌱 萌新</view>
+      <view class="diff-btn {{aiDiff === 'normal' ? 'diff-on' : ''}}" data-diff="normal" bindtap="setDiff">🔥 进阶</view>
+      <view class="diff-btn {{aiDiff === 'hard' ? 'diff-on' : ''}}" data-diff="hard" bindtap="setDiff">👑 学霸</view>
+    </view>
+  </view>
+  </block>
+
+  <!-- 词库选择 -->
+  <view class="sec-hdr">
+    <text class="sec-t">选择词库</text>
+  </view>
+
+  <view class="wb-grid">
+    <view
+      wx:for="{{banks}}" wx:key="id"
+      class="wb-card {{arenaBankId === item.id ? 'wb-on' : ''}} {{item.empty ? 'wb-empty' : ''}}"
+      data-id="{{item.id}}" data-empty="{{item.empty}}" bindtap="pickBank"
+    >
+      <view class="wb-top">
+        <text class="wb-title">{{item.title}}</text>
+        <text wx:if="{{arenaBankId === item.id && !item.empty}}" class="wb-chk">✓</text>
+      </view>
+      <view class="wb-sub">{{item.empty ? '暂无错词' : item.count + ' 词'}}</view>
+    </view>
+  </view>
+
+
+
+  <!-- 题型选择（消消乐选词库时不显示） -->
+  <view class="card rule-card" wx:if="{{target !== 'match'}}">
+    <view class="rule-row" style="margin-bottom: 18rpx;">
+      <text class="rule-lbl">出题方式</text>
+      <view class="rule-pills">
+        <view class="rpill {{questionType === 'mixed' ? 'rpill-on' : ''}}" data-qt="mixed" bindtap="setQType">智能混合</view>
+        <view class="rpill {{questionType === 'en2zh' ? 'rpill-on' : ''}}" data-qt="en2zh" bindtap="setQType">英选汉</view>
+        <view class="rpill {{questionType === 'zh2en' ? 'rpill-on' : ''}}" data-qt="zh2en" bindtap="setQType">汉选英</view>
+      </view>
+    </view>
+    <view class="rule-row">
+      <text class="rule-lbl">错词优先</text>
+      <view class="rule-pills">
+        <view class="rpill {{weakFirst ? 'rpill-mint' : ''}}" bindtap="toggleWeakFirst">
+          {{weakFirst ? '已开启 ✓' : '已关闭'}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="btn-tactile {{target === 'match' ? 'btn-mint' : 'btn-coral'}} start-btn" bindtap="startBattle">
+    {{target === 'match' ? '🍬 开始单词消消乐' : mode === 'pk' ? '⚔️ 开始双人 PK' : '🚀 开始单人闯关'}}
+  </view>
+  </view>
+</view>

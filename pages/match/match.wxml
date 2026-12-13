@@ -1,0 +1,47 @@
+<view class="page-wrap match-wrap">
+  <view class="wrap-inner">
+  <view class="m-hud">
+    <view class="m-hud-top">
+      <view class="m-score">得分 <text class="m-score-num">{{score}}</text></view>
+      <view class="m-combo {{fever ? 'fever' : ''}}">{{fever ? '✨ FEVER ×2' : '🔥 连击 ×' + combo}}</view>
+    </view>
+    <view class="m-hud-bot">
+      <view class="m-prog"><view class="m-prog-in" style="width: {{pct}}%;"></view></view>
+      <text class="m-time">{{frozen ? '❄️ 冻时' : timeText}}</text>
+    </view>
+  </view>
+
+  <view class="m-board {{fever ? 'fever' : ''}}">
+    <view class="jelly-grid">
+      <view
+        wx:for="{{tiles}}" wx:key="uid"
+        class="j-tile {{!item ? 'j-empty' : item.type === 'en' ? 'j-en' : 'j-zh-' + item.cIdx}} {{selectedIdx === index ? 'j-sel' : ''}} {{item && item.hinted ? 'j-hint' : ''}} {{item && item.popping ? 'j-pop' : ''}} {{item && item.dropping ? 'j-drop' : ''}}"
+        data-idx="{{index}}" bindtap="tapTile"
+      >
+        <block wx:if="{{item}}">
+          <block wx:if="{{item.type === 'en'}}">
+            <view class="j-en-txt {{item.word.en.length > 13 ? 'xlong' : item.word.en.length > 9 ? 'long' : ''}}">{{item.word.en}}</view>
+          </block>
+          <block wx:else>
+            <image wx:if="{{item.word.pic}}" class="j-pic" src="{{item.word.pic}}" mode="aspectFill" />
+            <view class="j-zh-txt">{{item.word.zh}}</view>
+          </block>
+        </block>
+      </view>
+    </view>
+    <view wx:if="{{popText}}" class="m-pop" style="left: {{popLeft}}%; top: {{popTop}}%;">{{popText}}</view>
+  </view>
+
+  <view class="m-boosters">
+    <view class="m-bs bh" data-kind="hint" bindtap="useBooster">
+找一对<text class="m-bs-num">{{boosters.hint}}</text>
+    </view>
+    <view class="m-bs bs" data-kind="shuffle" bindtap="useBooster">
+洗牌<text class="m-bs-num">{{boosters.shuffle}}</text>
+    </view>
+    <view class="m-bs bf" data-kind="freeze" bindtap="useBooster">
+冻时<text class="m-bs-num">{{boosters.freeze}}</text>
+    </view>
+  </view>
+  </view>
+</view>

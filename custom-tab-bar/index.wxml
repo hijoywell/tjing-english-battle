@@ -1,0 +1,36 @@
+<!-- 悬空胶囊导航栏：左侧胶囊双 Tab（左对齐）+ 右侧圆形音效开关 -->
+<view class="nav-dock">
+  <view class="dock-pill">
+    <view
+      class="dock-tab {{selected === 0 ? 'on' : ''}}"
+      data-index="0" bindtap="switchTab"
+    >
+      <image
+        class="dt-ico"
+        src="{{selected === 0 ? '/assets/icons/tab_home_on.png' : '/assets/icons/tab_home.png'}}"
+        mode="aspectFit"
+      />
+      <text class="dt-lbl">大厅</text>
+    </view>
+    <view
+      class="dock-tab {{selected === 1 ? 'on' : ''}}"
+      data-index="1" bindtap="switchTab"
+    >
+      <image
+        class="dt-ico"
+        src="{{selected === 1 ? '/assets/icons/tab_book_on.png' : '/assets/icons/tab_book.png'}}"
+        mode="aspectFit"
+      />
+      <text class="dt-lbl">错词本</text>
+      <text class="dock-badge" wx:if="{{wrongCount > 0}}">{{wrongCount}}</text>
+    </view>
+  </view>
+
+  <view class="dock-circle" bindtap="toggleMute">
+    <image
+      class="dock-sound"
+      src="{{muted ? '/assets/icons/sound_off.png' : '/assets/icons/sound_on.png'}}"
+      mode="aspectFit"
+    />
+  </view>
+</view>
