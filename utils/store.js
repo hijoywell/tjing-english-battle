@@ -1,4 +1,4 @@
-// 微信小程序本地持久化存储封装（支持全量 5,601 词按学段 + 单元切片）
+// 微信小程序本地持久化存储封装（按学段切片）
 const { WORDBANKS, findWord, getBankSlice } = require("./data.js");
 
 const STORE_KEY = "english_battle_mp_state_v2";

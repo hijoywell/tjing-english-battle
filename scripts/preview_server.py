@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-《英语大作战》本地真机预览服务（带按需 Edge-TTS 神经拟人美音自动合成与永久缓存）
-全库 5,601 词：已有 MP3 秒返回，未生成的新词自动 0.3s 实时调用 en-US-JennyNeural 合成并缓存到 assets/audio/！
+本地真机预览服务（带按需 Edge-TTS 神经拟人美音自动合成与永久缓存）
+全库词表：已有 MP3 秒返回，未生成的新词自动 0.3s 实时调用 en-US-JennyNeural 合成并缓存到 assets/audio/！
 """
 import asyncio, http.server, os, re, socketserver, threading
 

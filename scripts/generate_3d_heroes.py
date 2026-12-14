@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-《英语大作战》3D 皮克斯级英雄立绘一键 AI 生成 + 自动去白底精抠脚本
+萌宠立绘一键 AI 生成 + 自动去白底精抠脚本
 用法 1（等本地 127.0.0.1:3425 gptfree-pool 恢复后自动生成并精抠）：
   python3 scripts/generate_3d_heroes.py
 用法 2（用即梦/豆包/Midjourney 手动生成白底原图后，一键自动去白底精抠并导入游戏）：

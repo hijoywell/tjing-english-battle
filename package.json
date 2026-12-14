@@ -1,0 +1,13 @@
+{
+  "name": "tjing-english-battle",
+  "private": true,
+  "description": "英语奇遇记：零服务器微信小程序背单词游戏（原生 WXML + WXSS + JS）",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "check": "node tools/check_project.js",
+    "verify": "node --test \"tests/*.test.js\" && node tools/check_project.js"
+  }
+}

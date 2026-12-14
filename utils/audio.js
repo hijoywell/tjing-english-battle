@@ -1,4 +1,4 @@
-// 微信小程序音频引擎：全量 5,601 词离线美音（按分包按需加载）+ 柔和震动反馈
+// 微信小程序音频引擎：全量词库离线美音（按分包按需加载）+ 柔和震动反馈
 const AUDIO_MAP = require("./audio_map.js");
 
 let innerAudio = null;

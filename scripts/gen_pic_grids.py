@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-《英语大作战》小学看图卡 —— 用 doubao CLI 批量生成「儿童绘本贴纸卡片合集」图
+小学看图卡 —— 用 doubao CLI 批量生成「儿童绘本贴纸卡片合集」图
 每张图最多 16 个单词（4×4），生成后由 slice_ai_cards.py 自动检测卡片并切图。
 
-用法：python3 scripts/gen_pic_grids.py            # 生成全部 12 张网格图到 /tmp/picgrids
+用法：python3 scripts/gen_pic_grids.py            # 生成全部网格图到 /tmp/picgrids
       python3 scripts/gen_pic_grids.py animals    # 只生成某一类
 """
 import json, os, subprocess, sys, time
